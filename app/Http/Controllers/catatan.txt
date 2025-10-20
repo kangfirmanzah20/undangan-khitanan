@@ -1,0 +1,45 @@
+
+\App\Models\User::truncate();
+
+$users = [
+    [
+        'name' => 'Super Admin',
+        'username' => 'superadmin',
+        'email' => 'kangfirmanzah20@gmail.com',
+        'password' => \Illuminate\Support\Facades\Hash::make('80030881'),
+        'role' => 'admin',
+        'is_active' => true,
+    ],
+    [
+        'name' => 'Site Manager', 
+        'username' => 'manager',
+        'email' => 'manager@site.com',
+        'password' => \Illuminate\Support\Facades\Hash::make('manage123'),
+        'role' => 'admin',
+        'is_active' => true,
+    ],
+    [
+        'name' => 'Content Admin',
+        'username' => 'content',
+        'email' => 'content@admin.com', 
+        'password' => \Illuminate\Support\Facades\Hash::make('content123'),
+        'role' => 'admin',
+        'is_active' => true,
+    ]
+];
+
+foreach ($users as $userData) {
+    \App\Models\User::create($userData);
+    echo "Created: " . $userData['username'] . " / " . $userData['password'] . "\n";
+}
+
+echo "✅ All users created!\n";
+
+$user = \App\Models\User::create([
+    'name' => 'Admin Utama',
+    'username' => 'Kangfirmanz20',
+    'email' => 'kangfirmanzah20@gmail.com',
+    'password' => \Illuminate\Support\Facades\Hash::make('80030881'),
+    'role' => 'admin',
+    'is_active' => true,
+]);
